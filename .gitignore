@@ -1,0 +1,14 @@
+# Profil utilizator si cache WebView2 (date personale, rezolvari locale, cache)
+.app_profile/
+*.pma
+*.log
+
+# Arhive de distributie (se adauga la GitHub Releases, nu in codul sursa)
+*.zip
+
+# Fisiere temporare si specifice sistemului de operare / editorului
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.tmp

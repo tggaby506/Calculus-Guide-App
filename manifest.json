@@ -1,0 +1,26 @@
+{
+  "name": "Ghid Analiză Matematică — Culegere & Curs Interactiv",
+  "short_name": "Ghid Matematica",
+  "description": "Culegere completă de analiză matematică (379 exerciții), caiet interactiv de rezolvări, teorie de examen și simulator grafic.",
+  "id": "/ghid-analiza-matematica",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#020617",
+  "theme_color": "#4f46e5",
+  "categories": ["education", "math", "utilities"],
+  "icons": [
+    {
+      "src": "app_icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "app.ico",
+      "sizes": "64x64 48x48 32x32 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

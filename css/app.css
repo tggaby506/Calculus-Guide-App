@@ -1,0 +1,825 @@
+/* Stiluri personalizate pentru Ghid Analiza Matematica Assistant */
+
+/* Protectie bara de tab-uri rezolvare sa nu se poata turti sau micsora pe verticala */
+#solution-modal .modal-tab-bar,
+.modal-tab-bar {
+  flex-shrink: 0 !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.modal-tab-btn {
+  flex-shrink: 0 !important;
+  height: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+/* Scrollbar personalizat fin */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.75);
+}
+
+/* Panou Laborator Vizual Interactiv Curs: Scroll independent */
+#course-visualizer-card {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.45) rgba(15, 23, 42, 0.6);
+  overscroll-behavior: contain;
+}
+#course-visualizer-card::-webkit-scrollbar {
+  width: 7px;
+}
+#course-visualizer-card::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 9999px;
+  margin: 6px 0;
+}
+#course-visualizer-card::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.45);
+  border-radius: 9999px;
+}
+#course-visualizer-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.75);
+}
+
+/* =========================================================
+   PROTECTIE VIZUALA LA TOATE REZOLUTIILE (MOBILE, 768p, 1080p, 2K, 4K) & ZOOM
+   ========================================================= */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Formule KaTeX clare si perfect scalabile pe orice DPI / ecran */
+.math-statement,
+.katex-display,
+.vmath-editor {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.katex {
+  font-size: 1.12em;
+  text-rendering: geometricPrecision;
+}
+
+/* Scrollbar orizontal fin pe formule KaTeX lungi - nu sparge niciun layout pe niciun ecran */
+.katex-display {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box !important;
+  scrollbar-width: thin !important;
+  padding: 6px 2px !important;
+}
+
+/* Protectie impotriva ruperii textului pe ecran ingust sau zoom mare */
+.math-statement {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Tabelul de exercitii:
+   - Pe desktopuri si ecrane largi (>= 1024px): coloana de actiuni este sticky pe dreapta pentru acces facil.
+   - Pe tablete si telefoane (< 1024px): coloana curge natural in scroll-ul orizontal, fara a acoperi enunturile matematice. */
+@media (min-width: 1024px) {
+  .table-sticky-action,
+  #exercises-tbody td:last-child,
+  table thead th:last-child {
+    position: sticky !important;
+    right: 0 !important;
+    z-index: 15 !important;
+  }
+
+  #exercises-tbody td:last-child {
+    background-color: #ffffff !important;
+    box-shadow: -6px 0 12px -3px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .dark #exercises-tbody td:last-child {
+    background-color: #0f172a !important;
+    box-shadow: -6px 0 12px -3px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .group:hover #exercises-tbody td:last-child {
+    background-color: #f8fafc !important;
+  }
+
+  .dark .group:hover #exercises-tbody td:last-child {
+    background-color: #1e293b !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .table-sticky-action,
+  #exercises-tbody td:last-child,
+  table thead th:last-child {
+    position: static !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Asigurare latime minima confortabila pentru coloane ca textul si formulele KaTeX sa ramana aerisite si clare */
+table thead tr,
+#exercises-tbody tr {
+  min-width: 780px;
+}
+
+.math-statement {
+  min-width: 260px;
+}
+
+/* Ascundere fina a scrollbar-ului pentru tab-uri si bare orizontale de navigare pe mobile/tablete */
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+body.app-zoomed .math-statement,
+html.app-zoomed .math-statement {
+  max-width: 100%;
+}
+
+/* Dispunere inteligenta Curs & Laborator Vizual:
+   - Pe ecrane mari (>= 1360px): 2 coloane generoase (Teorie + Laborator Canvas interactiv)
+   - Pe laptopuri (1366x768, 1280x800, 720p) sau telefoane/tablete: 1 coloana aerisita, fara incaleceala */
+@media (min-width: 1360px) {
+  #view-course > .grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) !important;
+    align-items: start !important;
+  }
+}
+
+@media (max-width: 1359px) {
+  #view-course > .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+  #view-course > .grid > div {
+    grid-column: span 1 / span 1 !important;
+    position: static !important;
+    top: auto !important;
+    max-width: 100% !important;
+  }
+}
+
+body.app-zoomed #view-course > .grid,
+html.app-zoomed #view-course > .grid {
+  grid-template-columns: 1fr !important;
+}
+body.app-zoomed #view-course > .grid > div,
+html.app-zoomed #view-course > .grid > div {
+  grid-column: span 1 / span 1 !important;
+  position: static !important;
+  top: auto !important;
+  max-width: 100% !important;
+}
+
+/* Prevenire extindere formule KaTeX dincolo de coloana de curs */
+#course-theory-content .katex-display,
+#course-examples-container .katex-display {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Canvas curs scalabil automat pe orice ecran */
+#course-canvas {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 760 / 400;
+  max-width: 100% !important;
+  display: block;
+}
+
+/* Modal rezolvare pe telefoane mobile (ecran complet dedicat) */
+@media (max-width: 639px) {
+  #solution-modal {
+    padding: 0 !important;
+  }
+  #solution-modal > div {
+    max-height: 100vh !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+}
+
+/* =========================================================
+   RANDARE KATEX SI PROTECTIE FORMULE IMBRICATE / SUPRAETAJATE
+   ========================================================= */
+.math-statement {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.katex {
+  font-size: 1.1em;
+  text-rendering: geometricPrecision;
+}
+
+/* Blocuri de formule matematice centrate (display math) */
+.katex-display {
+  margin: 1.4em 0 !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  padding: 10px 4px !important;
+  line-height: normal !important;
+}
+
+.math-statement .katex-display {
+  margin: 0.5em 0 !important;
+  padding: 4px 0 !important;
+  overflow-y: hidden !important;
+}
+
+/* Spatiere generoasa intre randuri pentru a preveni suprapunerea formulelor cu textul */
+.math-statement,
+#official-solution,
+#official-hint,
+#modal-theory-content,
+.solution-para {
+  line-height: 1.85 !important;
+}
+
+.solution-para {
+  margin-bottom: 0.75rem;
+}
+
+/* Protectie lizibilitate pentru fractii etajate, indici si exponenti imbricati in KaTeX.
+   Blocheaza micsorarea excesiva: nivelurile adanci raman clar lizibile la minimum 11-12px */
+.katex .sizing.size1,
+.katex .sizing.reset-size3.size1,
+.katex .sizing.reset-size2.size1 {
+  font-size: 0.74em !important; /* In loc de 0.5em (~7px), pastreaza textul lizibil */
+}
+
+.katex .sizing.size2,
+.katex .sizing.reset-size3.size2 {
+  font-size: 0.84em !important; /* In loc de 0.6em */
+}
+
+.katex .scriptscriptstyle {
+  font-size: 0.74em !important;
+}
+
+.katex .scriptstyle {
+  font-size: 0.86em !important;
+}
+
+/* Grosimea liniei de fractie - intotdeauna vizibila si neteda */
+.katex .frac-line {
+  border-bottom-width: 1.5px !important;
+  min-height: 1.5px !important;
+}
+
+/* Spatiere mai aerisita intre numarator, bara de fractie si numitor in fractiile imbricate */
+.katex .mfrac {
+  padding: 1px 1px;
+}
+
+.katex .mfrac .vlist-t .vlist-r .vlist {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+/* Exponenti si indici (msupsub) - spatiere clara pentru a nu se lipi de baza */
+.katex .msupsub {
+  padding-left: 1.5px;
+}
+
+/* Fractii supraetajate (fractie in fractie) */
+.katex .mfrac .mfrac .frac-line {
+  border-bottom-width: 1.3px !important;
+}
+
+/* Asigurare spatiu suficient pentru radicali si indici de ordinul n */
+.katex .sqrt > .root {
+  margin-right: -0.35em !important;
+  padding-bottom: 2px !important;
+}
+
+/* =========================================================
+   EDITOR VIZUAL MATEMATIC (FARA CODURI LATEX IN CEATA)
+   ========================================================= */
+.vmath-editor {
+  min-height: 260px;
+  max-height: 420px;
+  overflow-y: auto;
+  line-height: 2;
+  font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+  font-size: 1.05rem;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.vmath-editor:empty:before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  font-style: italic;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+/* Fractie vizuala a/b */
+.vmath-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 1px 4px;
+  padding: 0 3px;
+  line-height: 1.15;
+}
+.vmath-frac > .vmath-num {
+  border-bottom: 1.5px solid currentColor;
+  padding: 1px 5px 2px 5px;
+  min-width: 18px;
+  min-height: 1.2em;
+  text-align: center;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vmath-frac > .vmath-den {
+  padding: 2px 5px 1px 5px;
+  min-width: 18px;
+  min-height: 1.2em;
+  text-align: center;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fractii supraetajate (nested fractions) - Blocare micsorare excesiva la nivelul 3+ */
+.vmath-frac .vmath-frac {
+  font-size: 0.92em;
+  margin: 2px 2px;
+}
+.vmath-frac .vmath-frac .vmath-frac {
+  font-size: 1em; /* Opreste micsorarea exponentiala; nivelurile adanci 3, 4, 5+ raman perfect lizibile */
+}
+.vmath-frac .vmath-frac > .vmath-num {
+  border-bottom-width: 1.2px;
+  padding: 1px 3px 1px 3px;
+}
+
+/* Protectie lizibilitate pentru orice camp sau numar din formule supraetajate / imbricate */
+.vmath-num,
+.vmath-den,
+.vmath-sqrt-body,
+.vmath-paren-body,
+.vmath-bracket-body,
+.vmath-brace-body,
+.vmath-abs-body {
+  font-size: max(0.9em, 13.5px);
+}
+
+/* Radical vizual √x */
+.vmath-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 1px 3px;
+  line-height: 1.2;
+}
+.vmath-sqrt-sign {
+  font-size: 1.3em;
+  line-height: 1;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  padding-right: 1px;
+  font-weight: bold;
+}
+.vmath-sqrt-body {
+  border-top: 1.5px solid currentColor;
+  padding: 2px 4px 1px 3px;
+  min-width: 18px;
+  min-height: 1.2em;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Radical in radical (nested radicals) */
+.vmath-sqrt-body .vmath-sqrt {
+  margin: 1px 2px;
+}
+.vmath-sqrt-body .vmath-sqrt > .vmath-sqrt-sign {
+  font-size: 1.2em;
+}
+
+/* Radical de ordin n */
+.vmath-nthroot {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 1px 3px;
+  line-height: 1.2;
+}
+.vmath-nthroot-deg {
+  font-size: max(0.72em, 11.5px);
+  vertical-align: super;
+  margin-right: -3px;
+  margin-top: -2px;
+  min-width: 10px;
+  text-align: right;
+  outline: none;
+}
+
+/* Operator mare cu limite (Suma ∑, Integrala ∫) - Centrat pe axa ecuatiei */
+.vmath-op-group {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 2px 6px;
+  gap: 2px;
+  line-height: 1;
+}
+.vmath-op-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  vertical-align: middle;
+}
+.vmath-op-sup,
+.vmath-op-sub {
+  font-size: max(0.72em, 11.5px);
+  min-width: 14px;
+  text-align: center;
+  outline: none;
+  padding: 0 2px;
+}
+.vmath-op-sym {
+  font-size: 1.35em;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Formula Limita (lim n->inf) - Centrare perfecta pe axa y a centrului ecuatiei */
+.vmath-op-lim,
+.vmath-op-group.vmath-is-lim {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: -0.18em;
+  margin: 0 6px 0 2px;
+  line-height: 1;
+}
+.vmath-op-lim > .vmath-op-sym,
+.vmath-op-group.vmath-is-lim .vmath-op-sym {
+  font-size: 1.15em;
+  font-weight: bold;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.3px;
+  line-height: 1;
+  user-select: none;
+  display: inline-block;
+}
+.vmath-op-lim > .vmath-op-sub,
+.vmath-op-group.vmath-is-lim .vmath-op-sub {
+  font-size: 0.68em;
+  line-height: 1.1;
+  margin-top: 2px;
+  min-width: 16px;
+  text-align: center;
+  outline: none;
+  padding: 0 2px;
+}
+
+/* Paranteze scalabile (se măresc automat după înălțimea conținutului: fracții, radicali, supraetajate) */
+.vmath-paren-group,
+.vmath-bracket-group,
+.vmath-brace-group,
+.vmath-abs-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 1px 3px;
+  line-height: 1.2;
+}
+
+.vmath-paren-body,
+.vmath-bracket-body,
+.vmath-brace-body,
+.vmath-abs-body {
+  display: inline-flex;
+  align-items: center;
+  min-width: 12px;
+  min-height: 1.25em;
+  outline: none;
+}
+
+.vmath-paren-body {
+  padding: 2px 12px;
+}
+
+.vmath-bracket-body {
+  padding: 2px 9px;
+}
+
+.vmath-brace-body {
+  padding: 2px 12px;
+}
+
+.vmath-abs-body {
+  padding: 2px 7px;
+}
+
+.vmath-paren-svg,
+.vmath-bracket-svg,
+.vmath-brace-svg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+  display: block;
+}
+
+.vmath-paren-l,
+.vmath-bracket-l,
+.vmath-brace-l {
+  left: 0;
+}
+
+.vmath-paren-r,
+.vmath-bracket-r,
+.vmath-brace-r {
+  right: 0;
+}
+
+/* Modul / Valoare absolută | x | scalabil */
+.vmath-abs-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.8px;
+  height: 100%;
+  background-color: currentColor;
+  user-select: none;
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+.vmath-abs-l {
+  left: 0;
+}
+
+.vmath-abs-r {
+  right: 0;
+}
+
+/* Sisteme de ecuații cu acoladă stânga { scalabilă */
+.vmath-cases-group {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 3px 6px;
+  line-height: 1.25;
+}
+
+.vmath-cases-svg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 13px;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+  display: block;
+}
+
+.vmath-cases-stack {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 6px 3px 17px;
+  min-width: 45px;
+}
+
+.vmath-cases-row {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.35em;
+  min-width: 35px;
+  outline: none;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: max(0.9em, 13.5px);
+}
+
+/* Functie Factorial n! */
+.vmath-fact {
+  display: inline-flex;
+  align-items: baseline;
+  margin: 0 1px;
+}
+.vmath-fact-base {
+  outline: none;
+  min-width: 10px;
+  text-align: center;
+  padding: 0 1px;
+}
+.vmath-fact-mark {
+  user-select: none;
+  font-weight: bold;
+  padding-left: 0.5px;
+}
+
+/* Focus pe campurile editabile din interiorul formulelor */
+.vmath-num:focus,
+.vmath-den:focus,
+.vmath-sqrt-body:focus,
+.vmath-nthroot-deg:focus,
+.vmath-op-sup:focus,
+.vmath-op-sub:focus,
+.vmath-sup:focus,
+.vmath-sub:focus,
+.vmath-paren-body:focus,
+.vmath-bracket-body:focus,
+.vmath-brace-body:focus,
+.vmath-abs-body:focus,
+.vmath-cases-row:focus,
+.vmath-fact-base:focus {
+  background-color: rgba(99, 102, 241, 0.18);
+  border-radius: 3px;
+  outline: 1px solid rgba(99, 102, 241, 0.4);
+}
+
+/* Caseta placeholder discret pentru campuri matematice goale */
+.vmath-num:empty::before,
+.vmath-den:empty::before,
+.vmath-sqrt-body:empty::before,
+.vmath-nthroot-deg:empty::before,
+.vmath-op-sup:empty::before,
+.vmath-op-sub:empty::before,
+.vmath-paren-body:empty::before,
+.vmath-bracket-body:empty::before,
+.vmath-brace-body:empty::before,
+.vmath-abs-body:empty::before,
+.vmath-cases-row:empty::before {
+  content: "□";
+  opacity: 0.4;
+  font-size: 0.85em;
+  pointer-events: none;
+}
+
+/* =========================================================
+   CANVAS SCRATCHPAD, CERC RADIERA & FULLSCREEN
+   ========================================================= */
+#canvas-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+#sketch-canvas {
+  touch-action: none;
+  cursor: none; /* Ascundem cursorul standard pentru a afisa cercul exact al radierei / varful creionului */
+}
+
+/* Indicatorul circular pentru radiera / creion */
+#canvas-cursor-indicator {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  display: none;
+  transition: width 0.05s ease, height 0.05s ease;
+}
+
+#canvas-cursor-indicator.eraser-mode {
+  border: 2px solid #ef4444;
+  background-color: rgba(239, 68, 68, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+#canvas-cursor-indicator.pen-mode {
+  border: 1.5px solid #2563eb;
+  background-color: rgba(37, 99, 235, 0.25);
+}
+
+/* Mod Fullscreen pentru Panza de Desen */
+.canvas-fullscreen-active {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 70 !important;
+  background: #0f172a !important;
+  padding: 1rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  margin: 0 !important;
+}
+
+.canvas-fullscreen-active #canvas-scroll-container {
+  flex: 1 1 auto !important;
+  max-height: none !important;
+  height: 100% !important;
+}
+
+/* Animatii fluide */
+.transition-all-fast {
+  transition: all 0.15s ease-in-out;
+}
+
+/* Stiluri speciale pentru imprimare (Print) */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  header, nav, #pagination-container, .print\:hidden, #toast, .open-modal-btn, #page-find-bar {
+    display: none !important;
+  }
+  .print\:border-none {
+    border: none !important;
+  }
+  .print\:shadow-none {
+    box-shadow: none !important;
+  }
+}
+
+/* =========================================================
+   BARA DE CAUTARE IN PAGINA (FIND IN PAGE - GOOGLE CHROME STYLE)
+   ========================================================= */
+#page-find-bar {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.25);
+  animation: slideFindDown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideFindDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+mark.page-find-highlight {
+  background-color: #fde047 !important; /* Galben vibrant clasic Google Chrome */
+  color: #0f172a !important;
+  padding: 1px 2px !important;
+  border-radius: 2px !important;
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.5) !important;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+mark.page-find-highlight.page-find-active {
+  background-color: #f97316 !important; /* Portocaliu aprins pentru rezultatul curent selectat */
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 3px !important;
+  box-shadow: 0 0 0 2px #ea580c, 0 0 12px rgba(249, 115, 22, 0.85) !important;
+  outline: none !important;
+  animation: pulse-find-active 1.2s infinite alternate;
+}
+
+@keyframes pulse-find-active {
+  0% {
+    box-shadow: 0 0 0 2px #ea580c, 0 0 6px rgba(249, 115, 22, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 3px #c2410c, 0 0 14px rgba(249, 115, 22, 0.95);
+  }
+}

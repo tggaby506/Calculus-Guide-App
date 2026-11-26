@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Migration Bridge</title></head>
+<body>
+<script>
+(function() {
+  try {
+    var ls = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      ls[k] = localStorage.getItem(k);
+    }
+    
+    function sendPayload(idbItems) {
+      try {
+        window.parent.postMessage({
+          type: "GHID_MIGRATION_PAYLOAD",
+          localStorageData: ls,
+          indexedDbItems: idbItems || []
+        }, "*");
+      } catch(e) {}
+    }
+
+    if (typeof indexedDB !== "undefined") {
+      var req = indexedDB.open("GhiuMathExercisesDB", 1);
+      req.onsuccess = function(e) {
+        try {
+          var db = e.target.result;
+          if (db.objectStoreNames.contains("user_solutions")) {
+            var tx = db.transaction(["user_solutions"], "readonly");
+            var getAll = tx.objectStore("user_solutions").getAll();
+            getAll.onsuccess = function() {
+              sendPayload(getAll.result);
+            };
+            getAll.onerror = function() {
+              sendPayload([]);
+            };
+          } else {
+            sendPayload([]);
+          }
+        } catch(ex) {
+          sendPayload([]);
+        }
+      };
+      req.onerror = function() {
+        sendPayload([]);
+      };
+    } else {
+      sendPayload([]);
+    }
+  } catch (err) {
+    try {
+      window.parent.postMessage({ type: "GHID_MIGRATION_PAYLOAD", localStorageData: {}, indexedDbItems: [] }, "*");
+    } catch(e) {}
+  }
+})();
+</script>
+</body>
+</html>

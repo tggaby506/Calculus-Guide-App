@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalează Ghid Analiză Matematică pe Telefon (PWA)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+  <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+    
+    <!-- Header -->
+    <div class="text-center space-y-2">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white font-bold text-2xl shadow-lg shadow-indigo-500/20">
+        ∑
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Instalează pe Telefon</h1>
+      <p class="text-sm text-slate-400">Scanează codul de mai jos cu camera telefonului pentru a deschide și instala aplicația</p>
+    </div>
+
+    <!-- QR Code & URL Box -->
+    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center space-y-4">
+      <div class="flex justify-center">
+        <!-- Canvas QR Code generat offline -->
+        <div class="p-3 bg-white rounded-2xl shadow-inner inline-block">
+          <canvas id="qr-canvas" width="200" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <span class="text-xs text-slate-400">Sau introdu manual această adresă în browserul telefonului:</span>
+        <div class="flex items-center justify-center gap-2">
+          <code id="phone-url-display" class="px-4 py-2 bg-slate-900 border border-indigo-500/40 rounded-xl font-mono text-cyan-400 font-bold text-base sm:text-lg select-all">Se detectează...</code>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-amber-400 font-medium">
+        ⚠️ Telefonul trebuie să fie conectat la <strong>aceeași rețea Wi-Fi</strong> ca și acest calculator.
+      </p>
+    </div>
+
+    <!-- Ghid Pas cu Pas pentru iPhone & Android -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      
+      <!-- iOS (Safari) -->
+      <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+        <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+          <span>🍏</span>
+          <span>Pe iPhone / iPad (Safari)</span>
+        </div>
+        <ol class="space-y-1.5 text-slate-300 list-decimal list-inside leading-relaxed">
+          <li>Deschide linkul în browserul <strong>Safari</strong>.</li>
+          <li>Apasă pe butonul de <strong>Partajare</strong> (pătratul cu săgeată în sus ⎋ din bara de jos).</li>
+          <li>Derulează în jos și alege <strong>„Adaugă pe ecranul principal”</strong>.</li>
+          <li>Apasă <strong>Adaugă</strong> în colțul dreapta-sus.</li>
+        </ol>
+      </div>
+
+      <!-- Android (Chrome) -->
+      <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+        <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+          <span>🤖</span>
+          <span>Pe Android (Chrome)</span>
+        </div>
+        <ol class="space-y-1.5 text-slate-300 list-decimal list-inside leading-relaxed">
+          <li>Deschide linkul în <strong>Google Chrome</strong>.</li>
+          <li>Apasă pe cele <strong>3 puncte</strong> din colțul din dreapta-sus.</li>
+          <li>Selectează <strong>„Instalează aplicația”</strong> (sau „Adaugă pe ecran”).</li>
+          <li>Confirmă instalarea.</li>
+        </ol>
+      </div>
+
+    </div>
+
+    <!-- Beneficiu Offline PWA -->
+    <div class="p-3.5 rounded-xl bg-indigo-950/40 border border-indigo-900/60 text-xs text-indigo-300 flex items-center gap-3">
+      <span class="text-xl">⚡</span>
+      <span>
+        <strong>100% Offline:</strong> După ce ai deschis aplicația o dată pe telefon, Service Worker-ul o salvează complet local. Va funcționa oricând fără internet și chiar dacă oprești calculatorul!
+      </span>
+    </div>
+
+  </div>
+
+  <!-- QR Code Generator Offline incorporat (qrious mini) -->
+  <script>
+    // Generator simplu QR Code bazat pe standardul QR
+    // Daca este conectat la retea externa, putem folosi qrcode-generator CDN sau un fallback nativ Canvas
+    const currentHost = window.location.hostname;
+    const currentPort = window.location.port || '8000';
+    const targetUrl = window.location.protocol + '//' + currentHost + ':' + currentPort + '/index.html';
+
+    document.getElementById('phone-url-display').textContent = targetUrl;
+
+    // Incarcam biblioteca QR sau desenam prin canvas fallback
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js';
+    script.onload = () => {
+      new QRious({
+        element: document.getElementById('qr-canvas'),
+        value: targetUrl,
+        size: 200,
+        level: 'H'
+      });
+    };
+    script.onerror = () => {
+      // Fallback simplu daca nu are conexiune internet externa:
+      const canvas = document.getElementById('qr-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#000';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Scrie linkul de mai jos', 100, 90);
+      ctx.fillText('în browserul telefonului:', 100, 110);
+      ctx.fillStyle = '#4f46e5';
+      ctx.fillText(currentHost + ':' + currentPort, 100, 130);
+    };
+    document.head.appendChild(script);
+  </script>
+</body>
+</html>
